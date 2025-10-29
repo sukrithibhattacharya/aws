@@ -1,0 +1,35 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18  # Change based on your tech stack
+      # python: 3.11
+      # java: corretto17
+    commands:
+      - echo "Installing dependencies..."
+      - npm install  # or pip install -r requirements.txt, mvn install, etc.
+  
+  pre_build:
+    commands:
+      - echo "Running pre-build checks..."
+      - npm run lint  # Optional: linting
+  
+  build:
+    commands:
+      - echo "Running build..."
+      - npm run build  # Your build command
+  
+  post_build:
+    commands:
+      - echo "Running tests..."
+      - npm test  # Your test command
+
+artifacts:
+  files:
+    - '**/*'  # Specify build artifacts if needed
+  base-directory: dist  # Change to your build output directory
+
+cache:
+  paths:
+    - 'node_modules/**/*'  # Cache dependencies to speed up builds
